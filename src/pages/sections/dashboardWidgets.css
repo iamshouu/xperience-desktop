@@ -1,0 +1,74 @@
+/* Widgets deliberately inherit the application palette. This keeps their
+   background identical to the navigation and section surfaces in each theme. */
+.dashboard-widget {
+  color-scheme: inherit;
+
+  /* Shared semantic data palette. These values mirror the Pairs widget so a
+     positive, negative or cautionary signal never changes colour by card. */
+  --color-up: #56a981;
+  --color-up-soft: rgb(86 169 129 / .16);
+  --color-down: #c97070;
+  --color-down-soft: rgb(201 112 112 / .16);
+  --color-be: #bd935c;
+  --tier-strong: #56a981;
+  --tier-solid: #749a82;
+  --tier-ok: #bd935c;
+  --tier-risky: #c97070;
+}
+
+/* Total account balance is the typography reference for analytical values.
+   Keep every numeric dashboard readout on the same mono face, weight and
+   tracking instead of letting individual widgets invent their own treatment. */
+.dashboard-widget .font-mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+}
+
+html[data-theme='light'] .dashboard-widget {
+  --color-up: #246c4f;
+  --color-up-soft: rgb(36 108 79 / .12);
+  --color-down: #a95252;
+  --color-down-soft: rgb(169 82 82 / .12);
+  --color-be: #8a6534;
+  --tier-strong: #246c4f;
+  --tier-solid: #527662;
+  --tier-ok: #8a6534;
+  --tier-risky: #a95252;
+}
+
+/* Charts use a restrained opacity change for interaction; coloured shadows
+   make the compact dashboard noisy and reduce legibility in both themes. */
+.dashboard-widget .glow-bars .recharts-rectangle,
+.dashboard-widget .glow-bars .recharts-rectangle:hover,
+.dashboard-widget .rr-gauge .recharts-sector,
+.dashboard-widget .dd-gauge .recharts-sector,
+.dashboard-widget .winrate-donut path.recharts-sector,
+.dashboard-widget .winrate-donut g.recharts-pie-sector:hover path.recharts-sector {
+  filter: none;
+}
+
+.dashboard-widget .glow-bars .recharts-rectangle:hover,
+.dashboard-widget .winrate-donut g.recharts-pie-sector:hover path.recharts-sector {
+  fill-opacity: .78;
+}
+
+.dashboard-widget .dd-gauge .dd-gauge__sector {
+  transition: opacity .28s ease, filter .28s ease;
+}
+
+.dashboard-widget .dd-gauge[data-hover] .dd-gauge__sector {
+  opacity: .28;
+}
+
+.dashboard-widget .dd-gauge[data-hover='green'] .dd-gauge__sector--green,
+.dashboard-widget .dd-gauge[data-hover='amber'] .dd-gauge__sector--amber,
+.dashboard-widget .dd-gauge[data-hover='red'] .dd-gauge__sector--red {
+  opacity: 1;
+  filter: brightness(1.12);
+}
+
+.dashboard-widget .recharts-tooltip-wrapper {
+  filter: none !important;
+}

@@ -1,0 +1,162 @@
+.trading-cost-card {
+  /* Surface tokens match the other dashboard widgets. Only the chart data
+     receives colour, so the widget remains neutral in either theme. */
+  --pairs-surface: var(--color-ink-800);
+  --pairs-border: rgb(var(--overlay) / .09);
+  --pairs-text: var(--color-ink-50);
+  --pairs-muted: var(--color-ink-200);
+  --pairs-control-bg: rgb(var(--overlay) / .035);
+  --pairs-control-border: rgb(var(--overlay) / .10);
+  --pairs-control-active-bg: var(--color-accent-soft);
+  --pairs-control-active-text: var(--color-accent-bright);
+  --pairs-positive: var(--color-up);
+  --pairs-negative: var(--color-down);
+  --pairs-neutral: var(--color-ink-300);
+  --pairs-focus: var(--color-accent);
+  --pairs-series-1: #65a98d;
+  --pairs-series-2: #c59a62;
+  --pairs-series-3: #6f8fc8;
+  --pairs-series-4: #bf7373;
+  --pairs-series-5: #8e7ab3;
+  --pairs-series-6: #5d9fa8;
+  --pairs-series-7: #a37d67;
+  --pairs-series-8: #788595;
+  background: var(--pairs-surface);
+  border: 1px solid var(--pairs-border);
+}
+
+html[data-theme='light'] .trading-cost-card {
+  --pairs-surface: rgb(var(--overlay) / .02);
+  --pairs-border: rgb(var(--overlay) / .09);
+  --pairs-control-bg: rgb(var(--overlay) / .035);
+  --pairs-control-border: rgb(var(--overlay) / .11);
+  --pairs-series-1: #2f7b62;
+  --pairs-series-2: #99692f;
+  --pairs-series-3: #315eb8;
+  --pairs-series-4: #a85359;
+  --pairs-series-5: #68549b;
+  --pairs-series-6: #347680;
+  --pairs-series-7: #815846;
+  --pairs-series-8: #586574;
+}
+
+.trading-cost-card[data-criterion='pnl'] {
+  --pairs-control-active-bg: var(--color-up-soft);
+  --pairs-control-active-text: var(--color-up);
+}
+
+.trading-cost-card[data-criterion='winrate'],
+.trading-cost-card[data-criterion='rr'] {
+  --pairs-control-active-bg: var(--color-accent-soft);
+  --pairs-control-active-text: var(--color-accent);
+}
+
+.trading-cost-card__title {
+  color: var(--pairs-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.trading-cost-card__count { color: var(--pairs-muted); }
+
+html[data-xperience-workspace] .trading-cost-card .trading-cost-card__criteria.xp-segmented {
+  border: 1px solid var(--pairs-control-border);
+  background: var(--pairs-control-bg);
+}
+
+html[data-xperience-workspace] .trading-cost-card .trading-cost-card__criteria.xp-segmented > .trading-cost-card__criterion {
+  color: var(--pairs-muted);
+}
+
+html[data-xperience-workspace] .trading-cost-card .trading-cost-card__criteria.xp-segmented > .trading-cost-card__criterion:hover,
+html[data-xperience-workspace] .trading-cost-card .trading-cost-card__criteria.xp-segmented > .trading-cost-card__criterion.is-active {
+  background: var(--pairs-control-active-bg);
+  color: var(--pairs-control-active-text);
+}
+
+.trading-cost-card button:focus-visible {
+  outline: 2px solid var(--pairs-focus);
+  outline-offset: 2px;
+}
+
+.trading-cost-chart .recharts-wrapper { overflow: visible; }
+.trading-cost-chart .recharts-tooltip-wrapper {
+  transition: none !important;
+  animation: none !important;
+}
+.trading-cost-chart .recharts-pie-sector path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: filter 160ms ease, opacity 160ms ease, transform 160ms ease;
+}
+.trading-cost-chart .recharts-pie-sector:hover path {
+  filter: brightness(1.08) saturate(1.04);
+  opacity: .94;
+  transform: scale(1.018);
+}
+.trading-cost-card__callout,
+.trading-cost-card__center-label { pointer-events: none; }
+
+.trading-cost-card__tooltip {
+  min-width: 174px;
+  max-width: 208px;
+  padding: 10px 11px;
+  border: 1px solid rgb(var(--overlay) / .13);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--pairs-surface) 94%, transparent);
+  box-shadow: 0 12px 30px rgb(0 0 0 / .18);
+  color: var(--pairs-text);
+  backdrop-filter: blur(14px);
+  pointer-events: none;
+}
+
+.trading-cost-card__tooltip-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.trading-cost-card__tooltip-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+}
+
+.trading-cost-card__tooltip-symbol {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 680;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trading-cost-card__tooltip-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.trading-cost-card__tooltip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 10px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgb(var(--overlay) / .09);
+  color: var(--pairs-muted);
+  font-size: 9px;
+  font-weight: 520;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .trading-cost-chart { min-height: 190px; }
+  .trading-cost-card__tooltip { min-width: 158px; }
+}

@@ -1,0 +1,249 @@
+[
+  {
+    "slug": "what-is-trading",
+    "category": "basics",
+    "icon": "tabler:chart-candle",
+    "content": {
+      "en": {
+        "body": "<p><strong>Trading</strong> is buying and selling financial instruments (currencies, stocks, crypto, indices, commodities) to profit from price changes. Buy low, sell high — or the reverse: sell first, buy back lower.</p>\n<p>Trading is often confused with investing. The difference is horizon and activity. An investor buys an asset for years and waits. A trader works on short timeframes — minutes to weeks — and actively decides when to enter and exit.</p>\n<h2>What people trade</h2>\n<ul><li><strong>Forex</strong> — currency pairs (EUR/USD, USD/JPY, etc.).</li><li><strong>Crypto</strong> — BTC, ETH and hundreds of other coins.</li><li><strong>Stocks</strong> — shares in companies (Apple, Tesla…).</li><li><strong>Indices</strong> — baskets of stocks (S&amp;P 500, Nasdaq, DAX).</li><li><strong>Commodities</strong> — gold, oil, silver.</li></ul>\n<h2>Where profit — and risk — come from</h2>\n<p>If price moves your way, you profit; if it moves against you, you lose. Many instruments trade with <strong>leverage</strong>, which magnifies both profit and loss — so a small price move can mean a solid gain or a fast blown account.</p>\n<blockquote class=\"wiki-note\">Trading is a game of probabilities and discipline, not a lottery. Most beginners lose early precisely because they have no system and no records. The ones who last have an edge and control their risk.</blockquote>\n<h2>Where the path begins</h2>\n<p>Learn the basics, trade small, always cap the risk per trade — and <strong>record every trade</strong>. Records are what turn random attempts into a skill: without them you repeat the same mistakes and never see what actually works. That is the next article.</p>",
+        "title": "What is trading",
+        "summary": "A plain explanation: what trading is, what people trade, and where profit and risk come from."
+      },
+      "ru": {
+        "body": "<p><strong>Трейдинг</strong> — это покупка и продажа финансовых инструментов (валют, акций, крипты, индексов, сырья), чтобы заработать на изменении их цены. Купил дешевле — продал дороже, или наоборот: сначала продал, потом откупил ниже.</p>\n<p>Трейдинг часто путают с инвестициями. Разница — в горизонте и активности. Инвестор покупает актив на годы и ждёт роста. Трейдер работает на коротких отрезках — от минут до недель — и сам активно принимает решения о входе и выходе.</p>\n<h2>На чём торгуют</h2>\n<ul><li><strong>Форекс</strong> — валютные пары (EUR/USD, USD/JPY и т. д.).</li><li><strong>Криптовалюты</strong> — BTC, ETH и сотни других монет.</li><li><strong>Акции</strong> — доли в компаниях (Apple, Tesla…).</li><li><strong>Индексы</strong> — корзины акций (S&amp;P 500, Nasdaq, DAX).</li><li><strong>Сырьё</strong> — золото, нефть, серебро.</li></ul>\n<h2>Откуда прибыль — и риск</h2>\n<p>Если цена идёт в твою сторону — ты в плюсе, если против — в минусе. Многие инструменты торгуются с <strong>плечом</strong>: оно увеличивает и прибыль, и убыток, поэтому небольшое движение цены может дать как хороший заработок, так и быстрый слив депозита.</p>\n<blockquote class=\"wiki-note\">Трейдинг — это игра вероятностей и дисциплины, а не лотерея. Большинство новичков теряют деньги в первый период именно потому, что у них нет системы и учёта. Выживают те, у кого есть преимущество (edge) и контроль риска.</blockquote>\n<h2>С чего начинается путь</h2>\n<p>Освой базу, торгуй маленьким объёмом, всегда ограничивай риск на сделку — и <strong>записывай каждую сделку</strong>. Именно записи превращают хаотичные попытки в навык: без них ты повторяешь одни и те же ошибки и не замечаешь, что на самом деле работает. Об этом — следующая статья.</p>",
+        "title": "Что такое трейдинг",
+        "summary": "Простое объяснение: что такое трейдинг, на чём торгуют, откуда берётся прибыль и риск."
+      }
+    },
+    "read_min": 4,
+    "updated_at": "2026-06-18T19:32:07.944887+05:00"
+  },
+  {
+    "slug": "what-is-a-trading-journal",
+    "category": "basics",
+    "icon": "tabler:notebook",
+    "content": {
+      "en": {
+        "body": "<p>A <strong>trading journal</strong> is a structured record of all your trades and decisions. It is a trader’s memory and mirror: it shows not just *what* you did, but *why*, and how it turned out.</p>\n<h2>What a trade entry holds</h2>\n<ul><li>Instrument, direction (long/short), date and time.</li><li>Entry, stop-loss, take-profit and the actual exit.</li><li>Position size and risk (in money and in R).</li><li>Result: profit/loss, in money and in percent.</li><li><strong>Reason for entry</strong> — the setup you took.</li><li>Chart screenshot, tags, notes and emotions.</li></ul>\n<p>A single trade tells you little. The journal’s value is in volume: dozens and hundreds of entries add up to statistics that reveal your strengths and weaknesses.</p>\n<h2>The forms a journal takes</h2>\n<ul><li><strong>A notebook</strong> — honest, but painful to compute statistics from.</li><li><strong>Excel / Google Sheets</strong> — flexible, but everything is manual: formulas, charts, mistakes.</li><li><strong>A dedicated tool</strong> (like X-Perience) — you log a trade and the stats, charts and reviews are computed for you.</li></ul>\n<blockquote class=\"wiki-note\">The format matters less than the habit. The best journal is the one you actually fill in after every trade. A convenient tool exists precisely so that habit doesn’t fall apart.</blockquote>",
+        "title": "What is a trading journal",
+        "summary": "A trading journal is a trader’s memory and mirror. What goes into it and the forms it takes."
+      },
+      "ru": {
+        "body": "<p><strong>Торговый журнал</strong> — это структурированная запись всех твоих сделок и решений. По сути это память и зеркало трейдера: он показывает не только *что* ты сделал, но и *почему*, и что из этого вышло.</p>\n<h2>Что входит в сделку</h2>\n<ul><li>Инструмент, направление (лонг/шорт), дата и время.</li><li>Вход, стоп-лосс, тейк-профит и фактический выход.</li><li>Объём позиции и риск (в деньгах и в R).</li><li>Результат: прибыль/убыток, в деньгах и в процентах.</li><li><strong>Причина входа</strong> — сетап, по которому ты зашёл.</li><li>Скриншот графика, теги, заметки и эмоции.</li></ul>\n<p>Отдельная сделка мало что говорит. Ценность журнала — в массе: десятки и сотни записей складываются в статистику, по которой видно твои сильные и слабые стороны.</p>\n<h2>В каком виде ведут журнал</h2>\n<ul><li><strong>Тетрадь</strong> — честно, но неудобно считать статистику.</li><li><strong>Excel / Google Таблицы</strong> — гибко, но всё руками: формулы, графики, ошибки.</li><li><strong>Специальный сервис</strong> (как X-Perience) — ввёл сделку, а статистика, графики и разборы считаются сами.</li></ul>\n<blockquote class=\"wiki-note\">Формат не так важен, как привычка. Лучший журнал — тот, который ты реально заполняешь после каждой сделки. Удобный инструмент нужен именно для того, чтобы эта привычка не отваливалась.</blockquote>",
+        "title": "Что такое торговый журнал",
+        "summary": "Торговый журнал — это память и зеркало трейдера. Что в него входит и в каком виде его ведут."
+      }
+    },
+    "read_min": 4,
+    "updated_at": "2026-06-18T19:32:07.944887+05:00"
+  },
+  {
+    "slug": "why-keep-a-trading-journal",
+    "category": "basics",
+    "icon": "tabler:target-arrow",
+    "content": {
+      "en": {
+        "body": "<p>The main reason is short: <strong>you can’t improve what you don’t measure.</strong> Without a journal, your opinion of your own trading rests on memory — and memory helpfully keeps the pretty trades and forgets the dumb blow-ups.</p>\n<h2>Find your edge</h2>\n<p>Your records show what actually works for you: which <strong>setups</strong>, which <strong>sessions</strong> (London/New York/Asia), which <strong>pairs</strong>, what time of day and what risk level are net positive. Once you see it in numbers, you can do more of what works and less of what doesn’t.</p>\n<h2>Catch the leaks</h2>\n<ul><li><strong>Revenge trading</strong> — after a loss you immediately pile in with size to win it back.</li><li><strong>Oversizing</strong> — sometimes you risk 5% instead of 1%, and one trade eats a week of work.</li><li><strong>FOMO</strong> — you enter off-system because price is \"leaving without you\".</li><li><strong>Holding too long</strong> — you move the stop hoping it’ll \"turn any second now\".</li></ul>\n<p>These leaks are almost impossible to spot by feel — but they jump out the moment your trades sit side by side in a table with their results.</p>\n<h2>Discipline and calm</h2>\n<p>A journal is also accountability to yourself. When you know every trade must be logged and explained, your hand reaches for the system instead of the impulse. And statistics calm you down: a single loss stops being a catastrophe once you can see your picture over a sample.</p>\n<blockquote class=\"wiki-note\">Professionals keep a journal not because it’s a boring chore, but because it’s their main tool for improvement. That’s exactly what X-Perience is built for — to make journaling fast and let the insights surface on their own.</blockquote>",
+        "title": "Why keep a trading journal",
+        "summary": "You can’t improve what you don’t measure. What a journal actually gives you, and the leaks it finds."
+      },
+      "ru": {
+        "body": "<p>Главная причина короткая: <strong>нельзя улучшить то, что не измеряешь.</strong> Без журнала твоё мнение о собственной торговле основано на памяти — а память услужливо помнит красивые сделки и забывает глупые сливы.</p>\n<h2>Найти своё преимущество</h2>\n<p>По записям видно, что у тебя реально работает: какие <strong>сетапы</strong>, какие <strong>сессии</strong> (Лондон/Нью-Йорк/Азия), какие <strong>пары</strong>, какое время дня и какой риск дают плюс. Когда это видно в цифрах, ты можешь делать больше того, что работает, и меньше того, что нет.</p>\n<h2>Поймать утечки</h2>\n<ul><li><strong>Месть рынку</strong> — после убытка сразу лезешь отыгрываться большим объёмом.</li><li><strong>Перебор с риском</strong> — иногда рискуешь 5% вместо 1%, и одна сделка съедает неделю работы.</li><li><strong>FOMO</strong> — входишь не по системе, а потому что «уезжает без тебя».</li><li><strong>Передержка</strong> — двигаешь стоп, надеясь, что «вот-вот развернётся».</li></ul>\n<p>Эти утечки почти невозможно заметить «на глаз» — но они мгновенно всплывают, когда сделки лежат рядом в таблице с результатами.</p>\n<h2>Дисциплина и спокойствие</h2>\n<p>Журнал — это ещё и ответственность перед собой. Когда знаешь, что каждую сделку придётся записать и объяснить, рука сама тянется к системе, а не к импульсу. А ещё статистика снимает тревогу: один убыток перестаёт быть катастрофой, когда ты видишь свою картину на дистанции.</p>\n<blockquote class=\"wiki-note\">Профессионалы ведут журнал не потому, что это скучная обязанность, а потому что это их главный инструмент роста. Именно для этого и сделан X-Perience — чтобы вести его было быстро, а выводы появлялись сами.</blockquote>",
+        "title": "Зачем вести торговый журнал",
+        "summary": "Нельзя улучшить то, что не измеряешь. Что именно даёт журнал и какие утечки он находит."
+      }
+    },
+    "read_min": 5,
+    "updated_at": "2026-06-18T19:32:07.944887+05:00"
+  },
+  {
+    "slug": "what-x-perience-gives-you",
+    "category": "product",
+    "icon": "tabler:rocket",
+    "content": {
+      "en": {
+        "body": "<p>You can journal in a notebook, but then all the analysis is on you. <strong>X-Perience</strong> takes the routine off your hands: you log a trade and the statistics, charts and reviews are computed automatically. Here’s what’s inside.</p>\n<h2>The trade journal</h2>\n<p>Fast trade entry with a screenshot, tags, entry reason and emotions. Multiple accounts, manual and CSV import, and on the paid plan — <strong>auto-import via exchange API</strong> (read-only keys only: we can never trade or withdraw).</p>\n<h2>Dashboard and analytics</h2>\n<ul><li>Win-rate, expectancy, profit factor, R-multiples, drawdown.</li><li>Equity curve and a day-by-day results calendar.</li><li>Breakdowns by session, setup, pair and time.</li><li>Behavioral metrics — those leaks become visible at once.</li></ul>\n<h2>Tools on top</h2>\n<ul><li><strong>Position calculator</strong> — size for your target risk, with margin and conversion rate handled automatically.</li><li><strong>Backtesting sandbox</strong> — test ideas on hypothetical trades without touching your live journal.</li><li><strong>Trading-system knowledge base</strong> — describe your setups and rules as cards.</li><li><strong>AI period analysis</strong> — AI reviews your month and quarter and points out what to work on.</li></ul>\n<blockquote class=\"wiki-note\">You can start <strong>free and without a card</strong>. The free plan already includes the journal, calendar, calculator and core stats — enough to feel the difference between trading on vibes and trading by the numbers.</blockquote>",
+        "title": "What X-Perience gives you",
+        "summary": "Journal, analytics, calculator, backtests and AI reviews in one place — and why it matters to you."
+      },
+      "ru": {
+        "body": "<p>Вести журнал можно и в тетради, но тогда вся аналитика — на тебе. <strong>X-Perience</strong> берёт рутину на себя: ты записываешь сделку, а статистика, графики и разборы считаются автоматически. Вот что внутри.</p>\n<h2>Журнал сделок</h2>\n<p>Быстрое добавление сделки со скриншотом, тегами, причиной входа и эмоциями. Поддержка нескольких счетов, ручной ввод и импорт CSV, а на платном тарифе — <strong>авто-импорт по API биржи</strong> (только read-only ключи: торговать и выводить мы не можем).</p>\n<h2>Дашборд и аналитика</h2>\n<ul><li>Винрейт, ожидание, профит-фактор, R-мультипликаторы, просадка.</li><li>Кривая эквити и календарь результатов по дням.</li><li>Разбивка по сессиям, сетапам, парам и времени.</li><li>Поведенческие метрики — те самые утечки видно сразу.</li></ul>\n<h2>Инструменты сверху</h2>\n<ul><li><strong>Калькулятор позиции</strong> — размер под нужный риск, маржа и курс конвертации сами.</li><li><strong>Песочница для бэктестов</strong> — проверяй идеи на гипотетических сделках, не трогая основной журнал.</li><li><strong>База знаний по системе</strong> — опиши свои сетапы и правила карточками.</li><li><strong>AI-разбор периода</strong> — ИИ разбирает твой месяц и квартал и подсказывает, над чем работать.</li></ul>\n<blockquote class=\"wiki-note\">Начать можно <strong>бесплатно и без карты</strong>. Бесплатный тариф уже включает журнал, календарь, калькулятор и базовую статистику — этого достаточно, чтобы почувствовать разницу между «торгую на ощущениях» и «торгую по цифрам».</blockquote>",
+        "title": "Что даёт именно X-Perience",
+        "summary": "Журнал, аналитика, калькулятор, бэктесты и AI-разборы в одном месте — и зачем это тебе."
+      }
+    },
+    "read_min": 5,
+    "updated_at": "2026-06-18T19:32:07.944887+05:00"
+  },
+  {
+    "slug": "dashboard",
+    "category": "sections",
+    "icon": "tabler:layout-dashboard",
+    "content": {
+      "en": {
+        "body": "<p>The dashboard is the journal's command center. Every stat sits on one screen and recomputes for the period you pick.</p>\n<h2>What's inside</h2>\n<ul><li><strong>Balance & P&L</strong> — current balance, month's profit, best and worst day.</li><li><strong>Equity curve</strong> — how the account rose or fell over the period.</li><li><strong>Win rate, expectancy, profit factor, average R:R</strong> and drawdown.</li><li><strong>Breakdowns</strong> — by session (Asia/Frankfurt/London/New York), setup, pair, entry time and hold time.</li><li><strong>Behavior</strong> — win/loss streaks, risk per trade, execution quality.</li></ul>\n<h2>How to use it</h2>\n<p>Pick a period up top (day/week/month/quarter/year or a custom range) and every metric adjusts. Widgets can be <strong>dragged</strong> into a layout that suits you; it saves automatically.</p>\n<blockquote class=\"wiki-note\">Don't try to absorb everything at once. Pick 2–3 metrics to watch for a week (say win rate and average R:R) and push the rest down — that's how the dashboard helps instead of overwhelming.</blockquote>",
+        "title": "Dashboard",
+        "summary": "A live overview of your trading: metrics, a drag-and-drop widget grid, and a period picker."
+      },
+      "ru": {
+        "body": "<p>Дашборд — это командный центр журнала. Вся статистика собрана на одном экране и пересчитывается под выбранный период.</p>\n<h2>Что внутри</h2>\n<ul><li><strong>Баланс и P&L</strong> — текущий баланс, прибыль за месяц, лучший и худший день.</li><li><strong>Кривая эквити</strong> — как рос или падал счёт за период.</li><li><strong>Винрейт, ожидание, профит-фактор, средний R:R</strong> и просадка.</li><li><strong>Разбивки</strong> — по сессиям (Азия/Франкфурт/Лондон/Нью-Йорк), сетапам, парам, времени входа и длительности.</li><li><strong>Поведение</strong> — серии побед/поражений, риск на сделку, качество исполнения.</li></ul>\n<h2>Как пользоваться</h2>\n<p>Сверху выбери период (день/неделя/месяц/квартал/год или свой диапазон) — все метрики подстроятся. Виджеты можно <strong>перетаскивать</strong> и собрать раскладку под себя; она сохраняется автоматически.</p>\n<blockquote class=\"wiki-note\">Не пытайся осмыслить всё сразу. Выбери 2–3 метрики, за которыми следишь неделю (например, винрейт и средний R:R), а остальное убери вниз — так дашборд работает, а не давит.</blockquote>",
+        "title": "Дашборд",
+        "summary": "Живой обзор твоей торговли: метрики, перетаскиваемая сетка виджетов и выбор периода."
+      }
+    },
+    "read_min": 4,
+    "updated_at": "2026-06-18T19:48:05.622092+05:00"
+  },
+  {
+    "slug": "trades-journal",
+    "category": "sections",
+    "icon": "tabler:table",
+    "content": {
+      "en": {
+        "body": "<p>The journal is where all your trades live. You log each trade here, then dissect it in detail.</p>\n<h2>What you can record</h2>\n<ul><li>Instrument, direction, date and time, session and status (open/closed).</li><li>Entry, stop, take profit, actual exit, size, risk (% and R), result and R:R.</li><li><strong>Reason for entry</strong> (setup), tags, notes and captioned screenshots.</li><li><strong>Psychology</strong> — mood and confidence before, discipline and emotion after.</li></ul>\n<h2>Filtering and review</h2>\n<p>The list filters by result, session, period, account and free text. Select trades in bulk to reassign an account or delete them. Clicking a trade opens its page: a chart with entry/exit markers, MAE/MFE, an insight banner (e.g. \"disciplined loss on a good plan\") and every screenshot.</p>\n<blockquote class=\"wiki-note\">Screenshot every entry and exit — the first time you open the chart the app computes MAE/MFE from the candles, showing how early or late you got in and out.</blockquote>",
+        "title": "Trade journal",
+        "summary": "The heart of X-Perience: logging trades, filters, screenshots, psychology, and a detailed trade page."
+      },
+      "ru": {
+        "body": "<p>Журнал — место, где живут все твои сделки. Сюда ты записываешь каждую сделку и потом разбираешь её по деталям.</p>\n<h2>Что можно записать</h2>\n<ul><li>Инструмент, направление, дату и время, сессию и статус (открыта/закрыта).</li><li>Вход, стоп, тейк, фактический выход, объём, риск (% и R), результат и R:R.</li><li><strong>Причину входа</strong> (сетап), теги, заметки и скриншоты с подписями.</li><li><strong>Психологию</strong> — настроение и уверенность до входа, дисциплину и эмоции после.</li></ul>\n<h2>Фильтры и разбор</h2>\n<p>Список фильтруется по результату, сессии, периоду, счёту и тексту. Сделки можно выделять пачкой — назначить счёт или удалить. Клик по сделке открывает карточку: график с метками входа/выхода, MAE/MFE, баннер-инсайт (например, «дисциплинированный убыток по хорошему плану») и все скриншоты.</p>\n<blockquote class=\"wiki-note\">Делай скриншот на входе и на выходе — при первом открытии графика приложение само считает MAE/MFE по свечам, и ты видишь, насколько рано или поздно зашёл и вышел.</blockquote>",
+        "title": "Журнал сделок",
+        "summary": "Сердце X-Perience: добавление сделок, фильтры, скриншоты, психология и подробная карточка сделки."
+      }
+    },
+    "read_min": 5,
+    "updated_at": "2026-06-18T19:48:05.622092+05:00"
+  },
+  {
+    "slug": "analytics-reviews",
+    "category": "sections",
+    "icon": "tabler:report-analytics",
+    "content": {
+      "en": {
+        "body": "<p>Analytics isn't another wall of charts — it's a <strong>guided review</strong> of your period. You work through a quarter (QPA) or a month (MPA) as a 7-stage checklist, answering questions in writing.</p>\n<h2>How a review works</h2>\n<ul><li>Pick a period from the tiles — each shows its P&L and review progress.</li><li>Up top: the period's result — P&L, \"vs your average\", win rate, expectancy, profit factor, drawdown.</li><li>The review document: 7 stages, each with its own questions and a text area. It auto-saves as you type.</li></ul>\n<h2>Why it matters</h2>\n<p>Numbers tell you \"what\"; the review answers \"why\" and \"what to change\". One document per period builds, over time, into a growth journal you return to.</p>\n<blockquote class=\"wiki-note\">Fill in the review right after the period closes, while you still remember the context of each trade. A month later only the numbers remain — the most valuable part, the reasons, has evaporated.</blockquote>",
+        "title": "Analytics — QPA/MPA reviews",
+        "summary": "A guided quarterly and monthly self-review in 7 stages — not a dashboard, but structured reflection."
+      },
+      "ru": {
+        "body": "<p>Аналитика — это не ещё одна стена графиков, а <strong>управляемый разбор</strong> твоего периода. Ты проходишь квартал (QPA) или месяц (MPA) по чек-листу из 7 шагов и письменно отвечаешь на вопросы.</p>\n<h2>Как устроен разбор</h2>\n<ul><li>Выбираешь период из плиток — каждая показывает P&L и прогресс разбора.</li><li>Сверху — итог периода: P&L, «в сравнении со средним», винрейт, ожидание, профит-фактор, просадка.</li><li>Документ разбора: 7 шагов, в каждом свои вопросы и поле для текста. Автосохранение по ходу набора.</li></ul>\n<h2>Зачем это</h2>\n<p>Цифры показывают «что», а разбор отвечает на «почему» и «что менять». Один документ на период — со временем получается дневник роста, к которому возвращаешься.</p>\n<blockquote class=\"wiki-note\">Заполняй разбор сразу после закрытия периода, пока помнишь контекст сделок. Через месяц останутся только цифры, а самое ценное — причины — выветрится.</blockquote>",
+        "title": "Аналитика — разборы QPA/MPA",
+        "summary": "Управляемый квартальный и месячный самоанализ по 7 шагам — не дашборд, а структурированная рефлексия."
+      }
+    },
+    "read_min": 5,
+    "updated_at": "2026-06-18T19:48:05.622092+05:00"
+  },
+  {
+    "slug": "calculator",
+    "category": "sections",
+    "icon": "tabler:calculator",
+    "content": {
+      "en": {
+        "body": "<p>The calculator answers risk management's core question: <strong>what size to enter</strong> so you risk exactly what you decided.</p>\n<h2>What it does</h2>\n<ul><li>Forex, stocks, crypto, indices, commodities — with instrument specs and leverage (yours or the default).</li><li>Stop by price, in points, or as a % of entry; optionally several take profits (a split order).</li><li>Two modes: fix the risk (% or $) → get the size, or fix the size → see the risk.</li><li><strong>Currency conversion</strong> — if the quote currency differs from your account's, the rate is fetched automatically.</li></ul>\n<h2>The output</h2>\n<p>Position size (in lots, coins or shares), the value of R in money, risk and cost/margin, and the resulting R:R.</p>\n<blockquote class=\"wiki-note\">Pick a specific account before calculating — the calculator uses its real balance (capital + realized result) instead of the profile default, so the size is honest.</blockquote>",
+        "title": "Position calculator",
+        "summary": "Sizes a position for your target risk, margin and R:R — with currency conversion and multi-leg take profits."
+      },
+      "ru": {
+        "body": "<p>Калькулятор отвечает на главный вопрос риск-менеджмента: <strong>каким объёмом входить</strong>, чтобы рискнуть ровно столько, сколько решил.</p>\n<h2>Что умеет</h2>\n<ul><li>Форекс, акции, крипта, индексы, сырьё — со спецификациями инструмента и плечом (своим или по умолчанию).</li><li>Стоп — ценой, в пунктах или в % от входа; опционально несколько тейков (сплит позиции).</li><li>Два режима: задать риск (% или $) → получить объём, или задать объём → увидеть риск.</li><li><strong>Конвертация валют</strong> — если валюта котировки ≠ валюте счёта, курс подтягивается автоматически.</li></ul>\n<h2>Результат</h2>\n<p>Размер позиции (в лотах, монетах или акциях), стоимость R в деньгах, риск и стоимость/маржа, итоговый R:R.</p>\n<blockquote class=\"wiki-note\">Выбери конкретный счёт перед расчётом — калькулятор возьмёт его реальный баланс (капитал + результат), а не дефолт из профиля, и объём будет честным.</blockquote>",
+        "title": "Калькулятор позиции",
+        "summary": "Считает размер позиции под нужный риск, маржу и R:R — с конвертацией валют и мульти-тейками."
+      }
+    },
+    "read_min": 4,
+    "updated_at": "2026-06-18T19:48:05.622092+05:00"
+  },
+  {
+    "slug": "backtests",
+    "category": "sections",
+    "icon": "tabler:flask",
+    "content": {
+      "en": {
+        "body": "<p>Backtests are a <strong>separate sandbox</strong>. Trades here are fully isolated — they never affect your account, dashboard or analytics.</p>\n<h2>How it works</h2>\n<ul><li>Create a set (a scenario) — name, starting capital, default risk.</li><li>Inside the set, add hypothetical trades with the same form as the journal.</li><li>The set computes its own stats: equity curve, win rate, profit factor, R distribution, max drawdown.</li><li>An R / money toggle — view the result in risk units or in currency.</li></ul>\n<h2>Why</h2>\n<p>Run an idea over history by hand, learn a new instrument, or test entry/exit logic — with no risk to a real account and no clutter in your journal.</p>\n<blockquote class=\"wiki-note\">Think in R, not money: a set in R mode shows a strategy's robustness regardless of deposit size — \"+25R over 100 trades\" says more than \"+$1,840\".</blockquote>",
+        "title": "Backtests — the sandbox",
+        "summary": "An isolated sandbox for hypothetical trades: test strategies without touching your live journal."
+      },
+      "ru": {
+        "body": "<p>Бэктесты — это <strong>отдельная песочница</strong>. Сделки здесь полностью изолированы: они не влияют на твой счёт, дашборд и аналитику.</p>\n<h2>Как это работает</h2>\n<ul><li>Создаёшь набор (сценарий) — имя, стартовый капитал, риск по умолчанию.</li><li>Внутри набора добавляешь гипотетические сделки той же формой, что и в журнале.</li><li>Набор считает свою статистику: кривая эквити, винрейт, профит-фактор, распределение R, макс. просадка.</li><li>Переключатель R / деньги — смотри результат в риск-единицах или в валюте.</li></ul>\n<h2>Зачем</h2>\n<p>Прогнать идею вручную по истории, освоить новый инструмент или проверить логику входов и выходов — без риска для реального счёта и без замусоривания журнала.</p>\n<blockquote class=\"wiki-note\">Думай в R, а не в деньгах: набор в R-режиме показывает устойчивость стратегии независимо от размера депозита — «+25R за 100 сделок» говорит больше, чем «+1840$».</blockquote>",
+        "title": "Бэктесты — песочница",
+        "summary": "Изолированная песочница для гипотетических сделок: проверяй стратегии, не трогая основной журнал."
+      }
+    },
+    "read_min": 4,
+    "updated_at": "2026-06-18T19:48:05.622092+05:00"
+  },
+  {
+    "slug": "system-knowledge-base",
+    "category": "sections",
+    "icon": "tabler:books",
+    "content": {
+      "en": {
+        "body": "<p>The System section is your personal trading knowledge base. With cards you describe <strong>exactly how</strong> you trade.</p>\n<h2>What to keep here</h2>\n<ul><li>Setup definitions with examples and screenshots.</li><li>Risk-management and position-management rules.</li><li>A pre-market checklist and routine.</li><li>Principles and philosophy — what you return to during a drawdown.</li></ul>\n<h2>The editor</h2>\n<p>Each card is a rich editor: headings, lists, code, images, a cover. Everything auto-saves as you type.</p>\n<blockquote class=\"wiki-note\">Keep one anchor card, \"Setup definitions\", and link to it from your trade notes. Once the rules are written down, it's far easier to catch yourself drifting off-system.</blockquote>",
+        "title": "System — knowledge base",
+        "summary": "Document your setups, rules and checklists as rich-text cards — your whole trading system in one place."
+      },
+      "ru": {
+        "body": "<p>Раздел «Система» — твоя личная база знаний по торговле. Карточками ты описываешь, <strong>как именно</strong> торгуешь.</p>\n<h2>Что хранить</h2>\n<ul><li>Определения сетапов с примерами и скриншотами.</li><li>Правила риск-менеджмента и управления позицией.</li><li>Пред-торговый чек-лист и распорядок.</li><li>Принципы и философию — то, к чему возвращаешься в просадке.</li></ul>\n<h2>Редактор</h2>\n<p>Каждая карточка — богатый редактор: заголовки, списки, код, картинки, обложка. Всё автосохраняется по ходу набора.</p>\n<blockquote class=\"wiki-note\">Заведи карточку-якорь «Определения сетапов» и ссылайся на неё из заметок к сделкам. Когда правила записаны, гораздо легче ловить себя на отклонениях от системы.</blockquote>",
+        "title": "Система — база знаний",
+        "summary": "Опиши свои сетапы, правила и чек-листы карточками с богатым редактором — твоя торговая система в одном месте."
+      }
+    },
+    "read_min": 3,
+    "updated_at": "2026-06-18T19:48:05.622092+05:00"
+  },
+  {
+    "slug": "calendar",
+    "category": "sections",
+    "icon": "tabler:calendar",
+    "content": {
+      "en": {
+        "body": "<p>The calendar shows your trading <strong>day by day</strong>: each cell is colored by the day's result — green for a gain, red for a loss, intensity by magnitude.</p>\n<h2>What you can set</h2>\n<ul><li>View — month, quarter or year.</li><li>Money or % of capital.</li><li>Filter by account.</li><li>Click a day for its P&L, trade count and win/loss ratio.</li></ul>\n<h2>Why</h2>\n<p>The heatmap instantly surfaces what hides in the numbers: weekdays that bleed, favorable sessions, streaks and seasonality.</p>\n<blockquote class=\"wiki-note\">Look for patterns, not just \"lots of green\". If Mondays are consistently red, maybe you're entering the thin start-of-week market. One glance at the month reveals it.</blockquote>",
+        "title": "Calendar",
+        "summary": "A heatmap of daily results — green and red days, and day-of-week and seasonal patterns."
+      },
+      "ru": {
+        "body": "<p>Календарь показывает твою торговлю <strong>по дням</strong>: каждая ячейка раскрашена по результату дня — зелёная в плюс, красная в минус, насыщенность по величине.</p>\n<h2>Что настраивается</h2>\n<ul><li>Вид — месяц, квартал или год.</li><li>Деньги или % от капитала.</li><li>Фильтр по счёту.</li><li>Клик по дню — P&L, число сделок и соотношение побед/поражений.</li></ul>\n<h2>Зачем</h2>\n<p>Тепловая карта мгновенно показывает то, что прячется в цифрах: «проседающие» дни недели, удачные сессии, серии и сезонность.</p>\n<blockquote class=\"wiki-note\">Ищи паттерны, а не просто «много зелёного». Если понедельники регулярно красные — возможно, ты входишь в тонкий рынок начала недели. Один взгляд на месяц это вскрывает.</blockquote>",
+        "title": "Календарь",
+        "summary": "Тепловая карта результатов по дням — зелёные и красные дни, паттерны по дням недели и сезонам."
+      }
+    },
+    "read_min": 3,
+    "updated_at": "2026-06-18T19:48:05.622092+05:00"
+  },
+  {
+    "slug": "compare",
+    "category": "sections",
+    "icon": "tabler:arrows-diff",
+    "content": {
+      "en": {
+        "body": "<p>Compare lets you measure your stats against another trader — <strong>by mutual consent</strong> and without revealing money.</p>\n<h2>How it works</h2>\n<ul><li>Send or accept a connection request; access can be revoked anytime.</li><li>Pick a period and a trader to compare.</li><li>Only relative metrics are shown: win rate, profit factor, average R:R, <strong>net % of capital</strong>, trade count, best and worst days.</li></ul>\n<h2>Privacy</h2>\n<p>Your partner never sees your instruments, prices or dollar amounts. Comparison runs in percentages and ratios, so a $10k and a $1M account match up fairly.</p>\n<blockquote class=\"wiki-note\">It's built for mentoring: a coach can fairly compare a student's progress without knowing their deposit size.</blockquote>",
+        "title": "Compare",
+        "summary": "Benchmark against other traders by consent — relative metrics only, never money amounts."
+      },
+      "ru": {
+        "body": "<p>Сравнение позволяет сопоставить свою статистику с другим трейдером — <strong>только по обоюдному согласию</strong> и без раскрытия денег.</p>\n<h2>Как это работает</h2>\n<ul><li>Отправляешь или принимаешь запрос на связь; доступ можно отозвать в любой момент.</li><li>Выбираешь период и трейдера для сравнения.</li><li>Видны только относительные метрики: винрейт, профит-фактор, средний R:R, <strong>чистый % к капиталу</strong>, число сделок, лучшие и худшие дни.</li></ul>\n<h2>Приватность</h2>\n<p>Партнёр никогда не видит твои инструменты, цены и суммы в деньгах. Сравнение идёт в процентах и коэффициентах, поэтому счета $10k и $1M сопоставляются честно.</p>\n<blockquote class=\"wiki-note\">Это сделано для менторства: наставник может объективно сравнить прогресс ученика, не зная размер его депозита.</blockquote>",
+        "title": "Сравнение",
+        "summary": "Сравнивай показатели с другими трейдерами по согласию — только относительные метрики, без сумм в деньгах."
+      }
+    },
+    "read_min": 4,
+    "updated_at": "2026-06-18T19:48:05.622092+05:00"
+  },
+  {
+    "slug": "accounts",
+    "category": "sections",
+    "icon": "tabler:wallet",
+    "content": {
+      "en": {
+        "body": "<p>The Accounts section holds your trading accounts. Trades link to an account, and metrics compute for one account or all of them.</p>\n<h2>What an account has</h2>\n<ul><li>Name and broker (the logo is detected automatically).</li><li>Status — live, demo, in-progress, pending-payout, archived.</li><li>Starting capital and current balance (capital + result from closed trades).</li><li>The number of linked trades.</li></ul>\n<h2>How to use it</h2>\n<p>The account switcher at the top of the app sets which account the dashboard scopes to, and which new trades attach to.</p>\n<blockquote class=\"wiki-note\">Don't delete an old account — set its status to \"archived\". Its trades stay linked and keep counting in reports, while the account itself hides from the switcher.</blockquote>",
+        "title": "Accounts",
+        "summary": "Manage multiple trading accounts: capital, status, broker and balance — and how they link to trades."
+      },
+      "ru": {
+        "body": "<p>Раздел «Счета» хранит твои торговые счета. Сделки привязываются к счёту, а метрики считаются по одному счёту или по всем сразу.</p>\n<h2>Что у счёта есть</h2>\n<ul><li>Имя и брокер (логотип подтягивается автоматически).</li><li>Статус — реальный, демо, в процессе, на выплате, в архиве.</li><li>Стартовый капитал и текущий баланс (капитал + результат по закрытым сделкам).</li><li>Число привязанных сделок.</li></ul>\n<h2>Как пользоваться</h2>\n<p>Переключатель счёта вверху приложения задаёт, по какому счёту считается дашборд и к какому привязываются новые сделки.</p>\n<blockquote class=\"wiki-note\">Не удаляй старый счёт — поставь статус «в архиве». Сделки останутся привязаны и продолжат учитываться в отчётах, а сам счёт спрячется из переключателя.</blockquote>",
+        "title": "Счета",
+        "summary": "Несколько торговых счетов: капитал, статус, брокер и баланс — и как они связаны со сделками."
+      }
+    },
+    "read_min": 3,
+    "updated_at": "2026-06-18T19:48:05.622092+05:00"
+  }
+]

@@ -1,0 +1,28 @@
+.plan-parameters-backdrop { position: fixed; inset: 0; z-index: 65; background: rgb(0 0 0 / .6); }
+.plan-parameters-wrap { position: fixed; inset: 0; z-index: 70; display: flex; align-items: safe center; justify-content: center; padding: 24px 16px; overflow-y: auto; pointer-events: none; }
+.plan-parameters { width: 100%; max-width: 580px; min-height: 0; flex-shrink: 0; border: 1px solid var(--pp-line); border-radius: 10px; pointer-events: auto; }
+.pm-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px; border-bottom: 1px solid var(--pp-line); }
+.pm-header h2 { margin: 0; font-size: 21px; font-weight: 600; }
+.pm-close { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 5px; background: transparent; color: var(--pp-muted); cursor: pointer; }
+.pm-close:hover { background: var(--pp-hover); }
+.pm-fields { display: grid; gap: 16px; padding: 24px; }
+.pm-property { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; align-items: center; }
+.pm-property > span, .pm-property > label { font-size: 13px; color: var(--pp-muted); }
+.pm-property > input, .pm-property > select { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--pp-line); border-radius: 5px; background: var(--pp-page); color: var(--pp-text); font: 13px var(--font-sans); }
+.pm-property input::placeholder { color: var(--pp-muted); }
+.pm-asset { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pm-asset > :last-child { min-width: 0; flex: 1; }
+.pm-footer { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 18px 24px; border-top: 1px solid var(--pp-line); }
+.pm-footer button { min-height: 40px; padding: 9px 18px; border: 1px solid var(--pp-line); border-radius: var(--radius-control); background: transparent; color: var(--pp-text); font: 13px var(--font-sans); cursor: pointer; }
+.pm-footer button:hover:not(:disabled) { background: var(--pp-hover); }
+.pm-footer button.pm-save { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-foreground); }
+.pm-footer button.pm-save:hover:not(:disabled) { background: var(--color-primary-hover); }
+.pm-footer button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 480px) {
+  .pm-header { padding: 16px; }
+  .pm-header h2 { font-size: 19px; }
+  .pm-fields { padding: 20px 16px; gap: 14px; }
+  .pm-property { grid-template-columns: 100px minmax(0, 1fr); gap: 12px; }
+  .pm-footer { padding: 16px; }
+  .pm-asset .absolute { left: auto; right: 0; width: min(300px, calc(100vw - 64px)); max-width: none; }
+}

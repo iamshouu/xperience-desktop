@@ -1,0 +1,11 @@
+/node_modules/
+/dist-desktop/
+/release-desktop/
+*.xperience
+*.sqlite*
+.env*
+*.dump
+*.sql
+*.pem
+*.pfx
+*.bak

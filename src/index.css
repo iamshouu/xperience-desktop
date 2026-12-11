@@ -1,0 +1,785 @@
+@import "tailwindcss";
+
+/* Read-only product embeds are framed at a wide logical viewport by the
+   marketing shell. Keep the real app dark and remove nested scrollbars; normal
+   application routes are untouched. */
+html[data-xperience-embed='true'] {
+  overflow: hidden !important;
+  scroll-behavior: auto !important;
+  background: #0d0d0d;
+  scrollbar-width: none;
+}
+
+html[data-xperience-embed='true'] body {
+  overflow: hidden !important;
+  background-attachment: scroll;
+}
+
+html[data-xperience-embed='true'] *::-webkit-scrollbar {
+  display: none;
+}
+
+@theme {
+  /* ─── X-Perience Dark — type system ───
+     Geist sans (UI) + JetBrains Mono (numbers). No italic, no serif display
+     face. Numbers always use mono with tabular-nums to keep trade rows, KPIs
+     and prices aligned — JetBrains Mono has a clean ROUND zero (Geist Mono's
+     slashed zero read poorly). */
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* ─── Ink scale — pure neutral greyscale ───
+     The scale stays as the project's canonical "contrast ladder", but values
+     are remapped to the new pure-black system. Components keep using
+     `text-ink-50`, `bg-ink-800`, `border-ink-600` — they just look right now.
+
+       50–100  primary / brightest text
+       200–300 secondary / tertiary text
+       400–500 disabled / dividers / strong border
+       600–700 default border / elevated surface
+       800–900 card surface / page background
+       950     deepest void (modals, popover) */
+  /* ─── TRADEART DARK ───
+     Neutral black/graphite ladder mapped from TradeArt's production tokens:
+     background 5%, card 10%, popover 13%, muted 15%, border 17%, foreground
+     95% and muted foreground 55%. The extra text/divider stops are neutral
+     interpolations so the existing ink API keeps its full hierarchy. */
+  --color-ink-50:  #f2f2f2;  /* foreground — 95% */
+  --color-ink-100: #e6e6e6;  /* sidebar foreground — 90% */
+  --color-ink-200: #b3b3b3;  /* secondary text */
+  --color-ink-300: #8c8c8c;  /* muted foreground — 55% */
+  --color-ink-400: #666666;  /* disabled / faint icons */
+  --color-ink-500: #363636;  /* strong divider */
+  --color-ink-600: #2b2b2b;  /* border / input — 17% */
+  --color-ink-700: #212121;  /* popover — 13% */
+  --color-ink-800: #1a1a1a;  /* card — 10% */
+  --color-ink-900: #0d0d0d;  /* background — 5% */
+  --color-ink-950: #080808;  /* console background — 3% */
+
+  --color-line: rgba(255, 255, 255, 0.06);
+
+  /* ─── Overlay base — theme-aware surface/border tint ───
+     Components express flat surfaces, hovers and hairlines as translucent
+     overlays (`[rgb(var(--overlay)/a)]`). In dark mode the overlay is white;
+     under `[data-theme="light"]` it flips to near-black so the SAME alpha
+     reads correctly on a light background. One variable drives the entire
+     surface system — every alpha gradation is preserved per theme. */
+  --overlay: 255 255 255;
+
+  /* Cosmic blue is a secondary interface accent. Keep neutral surfaces and
+     the independent profit/loss palette; brighter blue text serves dark UI. */
+  --color-accent:        #9bbdff;
+  --color-accent-bright: #c0d6ff;
+  --color-accent-dim:    #719beb;
+  --color-accent-soft:   rgba(101, 151, 255, 0.14);
+  --color-accent-glow:   rgba(101, 151, 255, 0.22);
+
+  /* ─── Trading semantics — profit / loss / break-even ───
+     Reserved for data: P&L, win/lose pills, equity deltas. Never for UI
+     decoration. */
+  --color-up:        #10b77f;  /* TradeArt success: hsl(160 84% 39%) */
+  --color-up-soft:   rgba(16, 183, 127, 0.16);
+  --color-down:      #ef4343;  /* TradeArt danger: hsl(0 84% 60%) */
+  --color-down-soft: rgba(239, 67, 67, 0.16);
+  --color-be:        #facc15;
+
+  /* Economic-calendar impact. Kept separate from trading P&L semantics: the
+     same red/amber/neutral ladder is used by every compact news marker, while
+     the light theme can deepen each color independently for contrast. */
+  --color-impact-high:    #ef4343;
+  --color-impact-medium:  #f6a823;
+  --color-impact-low:     #8c8c8c;
+  --color-impact-holiday: #8a78f5;
+
+  /* ─── Quality-tier ramp ───
+     Used by the self-grading widgets (Profit Factor, Risk & Drawdown,
+     Execution, Trading Radar). Bright/neon here so the headline number glows on
+     near-black; the light theme overrides these with deeper, non-acid tones so
+     they read on white without vibrating. */
+  --tier-strong: #10b77f;
+  --tier-solid:  #5fd3a8;
+  --tier-ok:     #f6a823;
+  --tier-risky:  #ef4343;
+
+  --radius-island: 6px;
+
+  /* ─── shadcn/ui semantic tokens ───
+     Mapped to the X-Perience dark system so imported shadcn primitives inherit
+     the right colors. */
+  --color-background:             #0d0d0d;
+  --color-foreground:             #f2f2f2;
+  --color-card:                   #1a1a1a;
+  --color-card-foreground:        #f2f2f2;
+  --color-popover:                #212121;
+  --color-popover-foreground:     #f2f2f2;
+  --color-primary:                #2454ee;
+  --color-primary-foreground:     #ffffff;
+  --color-secondary:              #1d2c47;
+  --color-secondary-foreground:   #bcd4ff;
+  --color-muted:                  #262626;
+  --color-muted-foreground:       #8c8c8c;
+  --color-accent-foreground:      #101c33;
+  --color-destructive:            #ef4343;
+  --color-destructive-foreground: #ffffff;
+  --color-border:                 #2b2b2b;
+  --color-input:                  #2b2b2b;
+  --color-ring:                   #8bb3ff;
+  --color-primary-hover:          #1d45cc;
+  --color-control-border:         #3a527b;
+  --color-control-hover:          #263958;
+  --radius-control:               999px;
+  --radius:                       4px;
+}
+
+/* ─── Light theme scaffold ───
+   Swap by setting `data-theme="light"` on <html>. Currently inert —
+   `data-theme="dark"` is the default. Future toggle just flips the attribute. */
+[data-theme="light"] {
+  /* Light ink scale — calm, cool-neutral. The KEY inversion vs. the old scale:
+     the PAGE is a soft grey (ink-900) and SURFACES are pure white (ink-700/800),
+     so white cards lift off the page (Notion/Linear), instead of #f5f5f5 cards
+     sitting invisibly on a #fafafa page. Text steps are spread for real
+     hierarchy; borders stay soft but visible. */
+  --color-ink-50:  #0d0f12;  /* primary text — near-black, faintly cool */
+  --color-ink-100: #1f2329;  /* strong text / headings */
+  --color-ink-200: #474d57;  /* secondary text */
+  --color-ink-300: #6a717c;  /* tertiary / muted text */
+  --color-ink-400: #98a0ab;  /* disabled text, faint icons */
+  --color-ink-500: #c3c9d2;  /* strong border / divider */
+  --color-ink-600: #dce0e7;  /* default border */
+  --color-ink-700: #eef0f5;  /* elevated surface / popover — barely above the page, NOT white */
+  --color-ink-800: #e9ecf2;  /* card / modal surface — close to the grey page, just a touch lighter (no harsh #fff) */
+  --color-ink-900: #e6e8ee;  /* page background — calm cool grey (rests the eye
+                                between the bright white cards; not blinding) */
+  --color-ink-950: #dfe2e9;  /* sunken well / recessed */
+
+  --color-line: rgba(15, 18, 24, 0.08);
+
+  /* Light mode: overlays become near-black so translucent surfaces/borders
+     stay visible on the light background (same alpha, inverted base). */
+  --overlay: 17 18 22;
+
+  /* Profit / loss — deepened for a light background. The dark-theme mint/coral
+     wash out on white, so light mode uses fully saturated green/red. */
+  --color-up:        #15803d;
+  --color-up-soft:   rgba(21, 128, 61, 0.16);
+  --color-down:      #b91c1c;
+  --color-be:        #8a6500;
+  --color-down-soft: rgba(185, 28, 28, 0.14);
+
+  --color-impact-high:    #bd1e2c;
+  --color-impact-medium:  #9a5600;
+  --color-impact-low:     #59616d;
+  --color-impact-holiday: #5c469e;
+
+  /* Tier ramp — deepened so each grade reads on white without the neon/acid
+     vibration the dark glow values cause (esp. the lime #a3e635). */
+  --tier-strong: #15803d;
+  --tier-solid:  #3f6212;
+  --tier-ok:     #875e08;
+  --tier-risky:  #b91c1c;
+
+  /* Deeper blue for readable links and selected controls on light surfaces. */
+  --color-accent:        #2454ee;
+  --color-accent-bright: #1d45cc;
+  --color-accent-dim:    #4169c7;
+  --color-accent-soft:   rgba(36, 84, 238, 0.08);
+  --color-accent-glow:   rgba(36, 84, 238, 0.16);
+
+  --color-background:             #e6e8ee;
+  --color-foreground:             #0d0f12;
+  --color-card:                   #e9ecf2;
+  --color-card-foreground:        #0d0f12;
+  --color-popover:                #eef0f5;
+  --color-popover-foreground:     #0d0f12;
+  --color-primary:                #2454ee;
+  --color-primary-foreground:     #ffffff;
+  --color-secondary:              #eaf2ff;
+  --color-secondary-foreground:   #224faa;
+  --color-muted:                  #e7eaef;
+  --color-muted-foreground:       #6a717c;
+  --color-accent-foreground:      #ffffff;
+  --color-destructive-foreground: #ffffff;
+  --color-border:                 rgba(15, 18, 24, 0.10);
+  --color-input:                  rgba(15, 18, 24, 0.08);
+  --color-ring:                   #2454ee;
+  --color-control-border:         #c4d7f6;
+  --color-control-hover:          #dceaff;
+}
+
+/* ─── Light theme: card elevation ───
+   The OLED-tuned dark drop-shadows (heavy, near-black) look harsh on a light
+   page. Replace them with a clean, low-contrast lift, and give the flat card
+   surfaces a whisper of shadow so white cards read as raised off the grey
+   page (not just outlined). Unlayered → wins over the layered .glass/.surface
+   utility defaults. */
+[data-theme="light"] .glass {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -10px rgba(16, 24, 40, 0.14);
+}
+[data-theme="light"] .surface,
+[data-theme="light"] .surface-elevated {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03), 0 1px 3px rgba(16, 24, 40, 0.05);
+}
+/* Widgets/cards built on liquid-glass BLEND INTO the grey page (like Analytics):
+   a near-transparent ink tint over the page colour, separated only by the
+   hairline border — NOT a raised white/off-white block. */
+[data-theme="light"] .liquid-glass {
+  background: rgb(var(--overlay) / 0.02);
+  box-shadow: none;
+}
+[data-theme="light"] .liquid-glass-strong {
+  background: rgb(var(--overlay) / 0.05);
+  box-shadow: none;
+}
+
+/* Primary buttons use `hover:bg-white` (literal #fff) — fine on the dark
+   palette (near-white ink-50 base → white on hover). In light the button is a
+   near-black ink-50 surface with PALE ink-950 (#dfe2e9) text, so a white hover
+   bg makes the label vanish. Remap the hover to ink-100 (a hair lighter than
+   the base) so the dark button just lifts and the pale label stays readable.
+   Unlayered → beats the layered `hover:bg-white` utility; :not(:disabled) keeps
+   disabled buttons on their own hover rule. */
+[data-theme="light"] .hover\:bg-white:hover:not(:disabled) {
+  background-color: var(--color-ink-100);
+}
+
+/* ─── Light theme: chart & structure legibility ───
+   The dark system leans on ultra-low-alpha hairlines because a 5% WHITE line
+   pops on near-black. The SAME alpha as BLACK on white is almost invisible —
+   which is why gridlines, axes, dividers and chart fills "vanish" in light
+   mode. We bump the shared, purely-structural primitives here (Recharts grids
+   + the divider utilities) so every surface reads on white. Per-chart area
+   fills are deepened in their components (CSS can't raise a gradient's stops).
+   Unlayered → overrides the inline SVG stroke attribute and layered utilities. */
+[data-theme="light"] .recharts-cartesian-grid-horizontal line,
+[data-theme="light"] .recharts-cartesian-grid-vertical line {
+  stroke: rgba(15, 18, 24, 0.10) !important;
+}
+[data-theme="light"] .recharts-polar-grid-angle line,
+[data-theme="light"] .recharts-polar-grid-concentric path,
+[data-theme="light"] .recharts-polar-grid-concentric circle {
+  stroke: rgba(15, 18, 24, 0.12) !important;
+}
+/* Recharts <Area> defaults to fill-opacity:0.6, which multiplies DOWN the
+   gradient — fine on black, but it crushes the already-pale fills on white.
+   Let area gradients show at full strength in light (dark keeps the default). */
+[data-theme="light"] .recharts-area-area {
+  fill-opacity: 1 !important;
+}
+/* Data tables (trades, backtests): the 5–8% row/column hairlines are invisible
+   on white. Unlayered → beats the inline `border-[rgb(var(--overlay)/…)]`
+   utilities. Header/row edges a touch stronger than inner cell rules. */
+[data-theme="light"] table tr { border-color: rgba(15, 18, 24, 0.11); }
+[data-theme="light"] table th,
+[data-theme="light"] table td { border-color: rgba(15, 18, 24, 0.08); }
+/* Structural dividers/hairlines used across cards, tables and lists. */
+[data-theme="light"] .hairline { border-color: rgba(15, 18, 24, 0.12); }
+[data-theme="light"] .rule {
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(15, 18, 24, 0.12) 30%,
+    rgba(15, 18, 24, 0.12) 70%,
+    transparent
+  );
+}
+
+@layer base {
+  html, body {
+    height: 100%;
+    background-color: var(--color-background);
+    color: var(--color-ink-50);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02", "cv11";
+    font-synthesis: none; /* never fake italic/oblique */
+    font-style: normal !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* No italic anywhere — design rule. Even <em>, <i>, *.italic stay upright. */
+  i, em, address, cite, dfn, var,
+  .italic {
+    font-style: normal;
+  }
+
+  html { overflow-x: clip; }
+
+  /* Smooth in-page navigation from the landing nav; offset so anchored
+     sections clear the fixed top bar. Disabled for reduced-motion users. */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  :where([id]) { scroll-margin-top: 96px; }
+
+  #root {
+    height: 100%;
+    background-color: transparent;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── X-Perience body — pure OLED black with a single subtle top spotlight ───
+     Linear/Arc-minimal: no halos, no scanlines, no grain. One thin radial
+     of accent-tinted light decays from the very top to hint at depth. */
+  body {
+    /* Binance terminal: flat blue-black canvas (token-driven), one faint
+       neutral top glow. No coloured halo — terminals read flat. */
+    background-color: var(--color-ink-900);
+    background-image:
+      radial-gradient(1300px 760px at 50% -200px,
+        rgba(255, 255, 255, 0.02), transparent 60%);
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  [data-theme="light"] body {
+    background-color: #e6e8ee;
+    background-image:
+      radial-gradient(900px 480px at 50% -10%,
+        rgba(77, 163, 255, 0.05), transparent 60%);
+  }
+
+  ::selection {
+    background: var(--color-accent-glow);
+    color: var(--color-ink-50);
+  }
+
+  /* Thin, near-invisible scrollbars — keep the rail off-stage. */
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-ink-600);
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-thumb:hover { background: var(--color-ink-500); }
+  *::-webkit-scrollbar-track { background: transparent; }
+
+  /* Recharts: kill default focus outlines on the SVG surface. */
+  .recharts-wrapper,
+  .recharts-surface,
+  .recharts-wrapper:focus,
+  .recharts-wrapper:focus-visible,
+  .recharts-surface:focus,
+  .recharts-surface:focus-visible,
+  .recharts-wrapper *:focus,
+  .recharts-wrapper *:focus-visible {
+    outline: none !important;
+  }
+
+  /* Recharts hard-codes `cursor: default` inline on the wrapper, which overrides
+     the draggable card's grab cursor over every chart. Inherit it instead so a
+     chart matches its surroundings (grab inside dashboard widgets). Cells that
+     set their own cursor — e.g. the R:R gauge's `pointer` — still win. */
+  .recharts-wrapper {
+    cursor: inherit !important;
+  }
+
+  /* Default focus ring — uses accent, never browser blue. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ─── Bar-chart glow on hover (ProfitFactor / Execution) ───
+   Native CSS :hover so the glow tweens smoothly in BOTH directions. A JS
+   hovered-state toggle re-renders the Recharts bar and kills the transition.
+   Per-bar colour comes from the inline --glow custom property on each Cell. */
+.glow-bars .recharts-rectangle {
+  fill-opacity: 0.9;
+  filter: drop-shadow(0 0 0 transparent);
+  transition: filter 320ms ease, fill-opacity 320ms ease;
+}
+.glow-bars .recharts-rectangle:hover {
+  fill-opacity: 1;
+  filter: drop-shadow(0 0 5px var(--glow));
+}
+
+/* ─── Tiptap (System card editor) — headless ProseMirror styling ───
+   Unlayered on purpose so these win over Tailwind's layered preflight (which
+   strips list markers and heading sizes). Themed with the project tokens. */
+.tiptap { font-size: 16px; line-height: 1.7; color: var(--color-ink-100); }
+.tiptap:focus { outline: none; }
+.tiptap > * + * { margin-top: 0.7em; }
+.tiptap p { margin: 0; }
+.tiptap h1 { font-size: 1.85rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: var(--color-ink-50); margin-top: 1.1em; }
+.tiptap h2 { font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; color: var(--color-ink-50); margin-top: 1em; }
+.tiptap h3 { font-size: 1.18rem; font-weight: 600; line-height: 1.3; color: var(--color-ink-100); margin-top: 0.9em; }
+.tiptap ul, .tiptap ol { padding-left: 1.4em; margin: 0; }
+.tiptap ul { list-style: disc; }
+.tiptap ol { list-style: decimal; }
+.tiptap li { margin: 0.15em 0; }
+.tiptap li p { margin: 0; }
+.tiptap blockquote { border-left: 2px solid var(--color-accent); padding-left: 0.9em; color: var(--color-ink-200); }
+.tiptap code { font-family: var(--font-mono); font-size: 0.88em; background: rgb(var(--overlay) / 0.08); padding: 0.1em 0.35em; border-radius: 4px; }
+.tiptap pre { font-family: var(--font-mono); font-size: 0.86rem; background: rgb(var(--overlay) / 0.05); border: 1px solid rgb(var(--overlay) / 0.08); border-radius: 10px; padding: 0.85em 1em; overflow-x: auto; }
+.tiptap pre code { background: none; padding: 0; }
+.tiptap hr { border: none; border-top: 1px solid rgb(var(--overlay) / 0.12); margin: 1.1em 0; }
+.tiptap hr.ProseMirror-selectednode { border-top-color: var(--color-accent); }
+.tiptap img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid rgb(var(--overlay) / 0.06); }
+.tiptap img.ProseMirror-selectednode { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.tiptap a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+.tiptap ul[data-type="taskList"] { list-style: none; padding-left: 0.1em; }
+.tiptap ul[data-type="taskList"] li { display: flex; align-items: flex-start; gap: 0.55em; margin: 0.2em 0; }
+.tiptap ul[data-type="taskList"] li > label { margin: 0; user-select: none; }
+.tiptap ul[data-type="taskList"] li > label input { width: 1rem; height: 1rem; margin-top: 0.18em; accent-color: var(--color-accent); cursor: pointer; }
+.tiptap ul[data-type="taskList"] li > div { flex: 1; min-width: 0; }
+.tiptap p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--color-ink-500); float: left; height: 0; pointer-events: none; }
+
+/* Block drag handle (Notion-style ⠿) — floated in a gutter LEFT of the block so
+   it never overlaps the text or the slash (/) menu. */
+.tiptap-drag-handle {
+  display: flex; align-items: center; justify-content: center;
+  width: 1.2rem; height: 1.55rem;
+  color: var(--color-ink-400);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px; line-height: 1;
+  user-select: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.tiptap-drag-handle:hover { background: rgb(var(--overlay) / 0.08); color: var(--color-ink-100); }
+
+/* ─── Resizable / alignable images (Notion-style) ─── */
+.tiptap-image { margin: 0.6em 0; }
+.tiptap-image-box { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.tiptap-image-box img { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid rgb(var(--overlay) / 0.06); }
+.tiptap-image-box img.is-selected { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.tiptap-image-toolbar {
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 2px; padding: 3px;
+  background: rgba(20, 20, 20, 0.92); border: 1px solid rgb(var(--overlay) / 0.12);
+  border-radius: 9px; backdrop-filter: blur(8px);
+  opacity: 0; pointer-events: none; transition: opacity 0.15s; z-index: 2;
+}
+.tiptap-image-box:hover .tiptap-image-toolbar { opacity: 1; pointer-events: auto; }
+.tiptap-image-toolbar button {
+  display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 6px; color: var(--color-ink-200);
+  transition: background-color 0.12s, color 0.12s;
+}
+.tiptap-image-toolbar button:hover { background: rgb(var(--overlay) / 0.1); color: var(--color-ink-50); }
+.tiptap-image-toolbar button.is-active { background: var(--color-accent-soft); color: var(--color-accent); }
+.tiptap-image-toolbar-sep { width: 1px; align-self: stretch; margin: 3px 2px; background: rgb(var(--overlay) / 0.15); }
+/* Right-edge resize strip: drag left = smaller, drag right = bigger. */
+.tiptap-image-resizer {
+  position: absolute; top: 0; right: 0; height: 100%; width: 18px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: ew-resize; opacity: 0; transition: opacity 0.15s; z-index: 3;
+  touch-action: none; user-select: none;
+}
+.tiptap-image-box:hover .tiptap-image-resizer { opacity: 1; }
+.tiptap-image-resizer::before {
+  content: ''; width: 5px; height: 46px; max-height: 60%;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.4); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* (Removed: the rotating pink/blue glow-card. Backtests & System tiles now use
+   the strict, static CardShell — see src/components/ui/card-shell.tsx.) */
+
+@layer utilities {
+  /* ─── Surface utilities ───
+     Cards in X-Perience Dark are FLAT: pure dark surface + 1px hairline border.
+     No glass, no blur, no inset highlights. Separation comes from borders
+     and spacing, not from shadows or light tricks.
+
+     Legacy class names (`.glass`, `.liquid-glass`, `.liquid-glass-strong`)
+     are kept and remapped so existing components inherit the new look
+     without touching every file. We'll migrate them to dedicated primitives
+     later. */
+
+  .surface {
+    background: var(--color-ink-800);          /* #1a1a1a */
+    border: 1px solid var(--color-ink-600);    /* #2b2b2b */
+  }
+
+  .surface-elevated {
+    background: var(--color-ink-700);          /* #212121 */
+    border: 1px solid var(--color-ink-500);    /* #363636 */
+  }
+
+  .surface-sunken {
+    background: #000000;
+    border: 1px solid var(--color-ink-600);
+  }
+
+  /* ─── Legacy glass classes — remapped to flat surfaces ───
+     Components across the project still use these. Same names, new look:
+     no backdrop blur, no layered gradients, no inset shadows.   */
+  .glass {
+    background: var(--color-ink-700);
+    border: 1px solid var(--color-ink-500);
+    box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  .liquid-glass {
+    background: var(--color-ink-800);
+    border: 1px solid var(--color-ink-600);
+  }
+
+  .liquid-glass-strong {
+    background: var(--color-ink-700);
+    border: 1px solid var(--color-ink-500);
+  }
+
+  .hairline {
+    border: 1px solid var(--color-ink-600);
+  }
+
+  /* ─── Editorial typography utilities ───
+     Eyebrow remains as a small uppercase label; `.display` (Fraunces) is
+     dropped together with the serif face. Tabular kept for numbers. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-300);
+  }
+
+  /* Legacy alias from old palette — points to ink-200 now. */
+  .eyebrow-gold { color: var(--color-ink-200); }
+
+  .tabular {
+    font-feature-settings: "tnum", "lnum";
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Decorative section divider, used inside cards. */
+  .rule {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-ink-500) 30%,
+      var(--color-ink-500) 70%,
+      transparent
+    );
+  }
+
+  /* Replaces former `.bg-dotgrid` — flat pure-black, no halos. */
+  .bg-dotgrid {
+    background-color: #000000;
+  }
+
+  /* ─── Chart gauge animations ───
+     Kept verbatim: scoped to specific Recharts charts (AvgRR, MaxDD,
+     WinRate). Hard-coded segment colors are independent of the global
+     palette and continue to work. */
+  .rr-gauge .recharts-sector {
+    transition:
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.32s ease;
+  }
+  .rr-gauge[data-hover="green"] .recharts-sector[fill="#E8836F"],
+  .rr-gauge[data-hover="red"] .recharts-sector[fill="#56B486"] {
+    opacity: 0.3;
+  }
+  .rr-gauge[data-hover="green"] .recharts-sector[fill="#56B486"] {
+    filter: drop-shadow(0 0 6px #56B486);
+  }
+  .rr-gauge[data-hover="red"] .recharts-sector[fill="#E8836F"] {
+    filter: drop-shadow(0 0 6px #E8836F);
+  }
+
+  .dd-gauge .recharts-sector {
+    transition:
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.32s ease;
+  }
+  .dd-gauge[data-hover] .recharts-sector { opacity: 0.3; }
+  .dd-gauge[data-hover="green"] .recharts-sector[fill="#56B486"] {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px #56B486);
+  }
+  .dd-gauge[data-hover="amber"] .recharts-sector[fill="#E0A93D"] {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px #E0A93D);
+  }
+  .dd-gauge[data-hover="red"] .recharts-sector[fill="#E8836F"] {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px #E8836F);
+  }
+
+  .winrate-donut path.recharts-sector {
+    cursor: pointer;
+    transition: filter 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    filter:
+      drop-shadow(0 0 0 transparent)
+      drop-shadow(0 0 0 transparent);
+  }
+  .winrate-donut g.recharts-pie-sector:hover path.recharts-sector {
+    filter:
+      drop-shadow(0 0 8px var(--c))
+      drop-shadow(0 0 20px var(--c-soft));
+  }
+
+  /* ─── Trading Cost donut: тот же паттерн per-segment glow что у WinRate ───
+     Каждый Cell статично задаёт `--c` (свой asset color) и `--c-soft`
+     (тот же с альфой) в `style`. Hover handled чисто CSS через `:hover` на
+     `g.recharts-pie-sector`. Структура filter одинакова в обоих состояниях
+     (2 drop-shadow) → плавная интерполяция в обе стороны. */
+  .trading-cost-donut path.recharts-sector {
+    cursor: pointer;
+    transition: filter 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    filter:
+      drop-shadow(0 0 0 transparent)
+      drop-shadow(0 0 0 transparent);
+  }
+  .trading-cost-donut g.recharts-pie-sector:hover path.recharts-sector {
+    filter:
+      drop-shadow(0 0 8px var(--c))
+      drop-shadow(0 0 18px var(--c-soft));
+  }
+
+  /* ─── Setups bars — per-bar glow ONLY on hover, in the bar's own color ───
+     `--c` / `--c-soft` are set on every Cell (the bar's sage/salmon tone).
+     Base state is a zero-size transparent drop-shadow so the filter can
+     transition smoothly in/out; hovering a bar lights it up. */
+  .setups-chart .recharts-bar-rectangle path {
+    transition: filter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    filter:
+      drop-shadow(0 0 0 transparent)
+      drop-shadow(0 0 0 transparent);
+  }
+  .setups-chart .recharts-bar-rectangle:hover path {
+    filter:
+      drop-shadow(0 0 2px var(--c-soft))
+      drop-shadow(0 0 5px var(--c-soft));
+  }
+}
+
+/* ── Hero headline — brushed-metal word with a slow light sheen ───────────────
+ * Two clipped background layers: a vertical white→graphite base (depth) and a
+ * bright diagonal highlight band that sweeps across every ~7s, like light
+ * gliding over polished metal. Strictly monochrome (azure stays the caret).
+ * Honours prefers-reduced-motion (static bright metal, no sweep). */
+/* TradeChart surface: one solid deep backdrop, nothing else — LWC's own
+ * background stays transparent so this shows through; its grid is disabled. */
+.chart-surface {
+  background-color: #0d0e13;
+}
+[data-theme='light'] .chart-surface {
+  background-color: #eef0f5;
+}
+
+/* Candles sweep in left→right when a chart (or a new timeframe) arrives. */
+@keyframes chart-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.35;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+/* TradeChart loader: a quiet row of candle-like bars breathing while data
+ * loads. Skeleton animation, not a status dot — allowed by the house rules. */
+@keyframes chart-candle {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes headlineSheen {
+  0%,
+  18% {
+    background-position: 220% 0, 50% 0;
+  }
+  60%,
+  100% {
+    background-position: -140% 0, 50% 0;
+  }
+}
+.headline-sheen {
+  background-image:
+    linear-gradient(
+      100deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.95) 50%,
+      transparent 60%
+    ),
+    linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.78) 100%);
+  background-size: 230% 100%, 100% 100%;
+  background-position: 220% 0, 50% 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: headlineSheen 7s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+
+/* Product logo assets are supplied in both light and dark variants. Public
+ * pages stay dark, while the signed-in workspace can switch to light mode. */
+.brand-logo--wordmark {
+  content: url('/brand/xperience-wordmark-white.png');
+}
+
+.brand-logo--mark {
+  content: url('/brand/xperience-mark-black.png');
+  filter: brightness(0) invert(1);
+}
+
+.brand-logo--watermark {
+  content: url('/brand/xperience-mark-black.png');
+}
+
+html[data-theme='light'] .brand-logo--wordmark {
+  content: url('/brand/xperience-wordmark-black.png');
+}
+
+html[data-theme='light'] .brand-logo--mark {
+  filter: none;
+}
+
+/* Logo contrast follows its surface, not the global workspace theme. */
+html .brand-logo--wordmark[data-brand-tone='light'] {
+  content: url('/brand/xperience-wordmark-white.png');
+  filter: none;
+}
+html .brand-logo--mark[data-brand-tone='light'] {
+  filter: brightness(0) invert(1);
+}
+html .brand-logo--wordmark[data-brand-tone='dark'] {
+  content: url('/brand/xperience-wordmark-black.png');
+  filter: none;
+}
+html .brand-logo--mark[data-brand-tone='dark'] {
+  filter: none;
+}
+
+/* The empty profile state is deliberately darker than the workspace surface,
+ * so the light Xperience mark remains legible in both themes. */
+.profile-avatar__fallback {
+  border: 1px solid rgb(157 187 255 / 0.24);
+  background:
+    radial-gradient(circle at 50% 28%, rgb(113 146 255 / 0.24), transparent 58%),
+    linear-gradient(145deg, #18233c 0%, #0c111d 78%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 8px 20px rgb(0 12 45 / 0.18);
+}
+
+.profile-avatar__fallback .brand-logo--mark {
+  filter: brightness(0) invert(1) drop-shadow(0 0 6px rgb(170 196 255 / 0.28)) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline-sheen {
+    animation: none;
+  }
+}

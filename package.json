@@ -1,0 +1,79 @@
+{
+  "name": "xperience-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline trading journal for Windows",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.app.json --pretty false",
+    "build:desktop": "vite build --config vite.desktop.config.ts",
+    "desktop": "electron .",
+    "package:windows": "pnpm build:desktop && electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "space.xperienceone.desktop",
+    "productName": "Xperience",
+    "directories": {
+      "output": "release-desktop"
+    },
+    "files": [
+      "LICENSE",
+      "NOTICE",
+      "THIRD-PARTY-NOTICES.txt",
+      "desktop/*.cjs",
+      "dist-desktop/**/*",
+      "!node_modules/**/*"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@tiptap/core": "3.31.3",
+    "@tiptap/extension-color": "3.31.3",
+    "@tiptap/extension-highlight": "3.31.3",
+    "@tiptap/extension-image": "3.31.3",
+    "@tiptap/extension-link": "3.31.3",
+    "@tiptap/extension-placeholder": "3.31.3",
+    "@tiptap/extension-task-item": "3.31.3",
+    "@tiptap/extension-task-list": "3.31.3",
+    "@tiptap/extension-text-style": "3.31.3",
+    "@tiptap/pm": "3.31.3",
+    "@tiptap/react": "3.31.3",
+    "@tiptap/starter-kit": "3.31.3",
+    "@tiptap/suggestion": "3.31.3",
+    "clsx": "^2.1.1",
+    "echarts": "^6.1.0",
+    "html-to-image": "^1.11.13",
+    "lightweight-charts": "^4.2.3",
+    "lucide-react": "^1.16.0",
+    "motion": "^12.40.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^7.15.1",
+    "recharts": "^3.8.1",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.12"
+  }
+}

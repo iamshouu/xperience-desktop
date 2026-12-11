@@ -1,0 +1,7 @@
+allowBuilds:
+  '@tsparticles/engine': true
+  electron: true
+  electron-winstaller: false
+  esbuild: true
+overrides:
+  fast-uri: 3.1.6

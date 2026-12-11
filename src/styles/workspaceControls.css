@@ -1,0 +1,223 @@
+/* Shared Cosmic accents for product controls, including body-level portals.
+   The route scope leaves marketing compositions and legal documents intact.
+   Ink tokens remain neutral; trading status colors keep their own semantics. */
+
+/* Calendar cells are data surfaces: their own compact radius must survive
+   both neutral and selected states, even though they are rendered as buttons. */
+html[data-xperience-workspace] :is(button, a.inline-flex, a[role='button']).rounded-lg:not([role='option'], [role^='menuitem'], [role='checkbox'], [data-calendar-cell]) {
+  border-radius: var(--radius-control);
+}
+
+/* Legacy pages use the ink pair for their primary action. Bridge only those
+   interactive elements while new controls use the semantic Button primitive. */
+html[data-xperience-workspace] :is(button, a, [role='button']).bg-ink-50:is(.text-ink-950, .text-ink-900):not(:where(.xp-segmented > *, .xp-tabs > *, [data-calendar-cell])) {
+  border-radius: var(--radius-control);
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+html[data-xperience-workspace] :is(button, a, [role='button']).bg-ink-50:is(.text-ink-950, .text-ink-900):not(:where(.xp-segmented > *, .xp-tabs > *, [data-calendar-cell])):hover:not(:disabled):not([aria-disabled='true']) {
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover);
+  color: var(--color-primary-foreground);
+}
+
+html[data-xperience-workspace] :is(button, a, [role='button']).bg-ink-50:is(.text-ink-950, .text-ink-900):not(:where(.xp-segmented > *, .xp-tabs > *, [data-calendar-cell])):is(:disabled, [aria-disabled='true']) {
+  border-color: transparent;
+  background-color: rgb(var(--overlay) / .09);
+  color: var(--color-ink-200);
+}
+
+html[data-xperience-workspace] .bg-accent.text-ink-950 {
+  color: var(--color-accent-foreground);
+}
+
+/* Secondary actions and filter triggers stay neutral until interaction. The
+   product blue is reserved for a clear selected state or a primary action;
+   this keeps account scopes and period filters from looking washed out. */
+html[data-xperience-workspace] .xp-control,
+html[data-xperience-workspace] .xp-section-actions > :is(button, a).border:not(.bg-ink-50, .text-down, .text-destructive) {
+  border-radius: var(--radius-control);
+  border-color: rgb(var(--overlay) / .14);
+  background-color: rgb(var(--overlay) / .025);
+  color: var(--color-ink-100);
+}
+
+html[data-xperience-workspace] .xp-control:hover:not(:disabled),
+html[data-xperience-workspace] .xp-control[aria-expanded='true'],
+html[data-xperience-workspace] .xp-section-actions > :is(button, a).border:not(.bg-ink-50, .text-down, .text-destructive):hover:not(:disabled) {
+  border-color: var(--color-accent-dim);
+  background-color: rgb(var(--overlay) / .06);
+  color: var(--color-ink-50);
+}
+
+html[data-xperience-workspace] .xp-control > :is(span, svg):not(.text-up, .text-down) {
+  color: inherit;
+}
+
+html[data-xperience-workspace] :is(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline-color: var(--color-ring);
+}
+
+html[data-xperience-workspace] input:is([type='checkbox'], [type='radio'], [type='range']) {
+  accent-color: var(--color-primary);
+}
+
+/* Native select menus are rendered by the browser outside of the modal's
+   regular paint tree. Explicitly pass the active product palette through so
+   the Skip-reason list cannot inherit an OS-dark popup while the form is
+   light, which made the option labels unreadable. */
+html[data-xperience-workspace] .trade-skip-reason-select {
+  color-scheme: light;
+  background-color: var(--color-card);
+  color: var(--color-card-foreground);
+}
+
+html[data-xperience-workspace] .trade-skip-reason-select option {
+  background-color: var(--color-popover);
+  color: var(--color-popover-foreground);
+}
+
+html[data-xperience-workspace][data-theme='dark'] .trade-skip-reason-select {
+  color-scheme: dark;
+}
+
+/* A control's frame, every segment and its moving indicator share one radius.
+   Explicit groups avoid changing calendar cells, menus, cards or editor rows. */
+html[data-xperience-workspace] :is(.xp-segmented, .xp-rounded-group) {
+  border-radius: var(--radius-control);
+  border-color: rgb(var(--overlay) / .14);
+}
+
+html[data-xperience-workspace] :is(.xp-segmented, .xp-tabs, .xp-rounded-group) > button,
+html[data-xperience-workspace] [data-segment-indicator] {
+  border-radius: var(--radius-control);
+}
+
+html[data-xperience-workspace] .xp-segmented {
+  background: rgb(var(--overlay) / .025);
+  gap: 2px;
+}
+
+html[data-xperience-workspace] :is(.xp-segmented, .xp-tabs) > button {
+  background: transparent;
+  color: var(--color-ink-100);
+  box-shadow: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+html[data-xperience-workspace] :is(.xp-segmented, .xp-tabs) > button:hover:not(:disabled):not([aria-disabled='true']) {
+  background: rgb(var(--overlay) / .06);
+  color: var(--color-ink-50);
+}
+
+html[data-xperience-workspace] :is(.xp-segmented, .xp-tabs) > button:is([aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+html[data-xperience-workspace] .xp-segmented > button:has(> [data-segment-indicator]) {
+  background: transparent;
+}
+
+html[data-xperience-workspace] [data-segment-indicator] {
+  background: var(--color-primary);
+  pointer-events: none;
+}
+
+html[data-xperience-workspace] :is(.xp-segmented, .xp-tabs) > button > :is(span, b, svg):not([data-segment-indicator]) {
+  color: inherit;
+}
+
+html[data-xperience-workspace] :is(.xp-segmented, .xp-tabs, .xp-rounded-group) > button:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -2px;
+}
+
+html[data-xperience-workspace] :is(.xp-segmented, .xp-tabs) > button:is(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+html[data-xperience-workspace] .profile-navigation-surface,
+html[data-xperience-workspace] .profile-navigation-surface a {
+  border-radius: var(--radius-control);
+}
+
+html[data-xperience-workspace] .profile-navigation-surface a[aria-current='page'] {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* Every account route renders the same navigation component. Keep its shell
+   and selected state stable while the surrounding page surface changes. */
+html[data-xperience-workspace] .profile-navigation-surface[data-profile-workspace-nav] {
+  --workspace-nav-bg: #1a1a1a;
+  --workspace-nav-border: #2b2b2b;
+  --workspace-nav-text: #b3b3b3;
+  --workspace-nav-active-bg: #262626;
+  --workspace-nav-active-text: #f2f2f2;
+  --workspace-nav-hover: #212121;
+  border-color: var(--workspace-nav-border) !important;
+  background: var(--workspace-nav-bg) !important;
+  box-shadow: none !important;
+}
+
+html[data-xperience-workspace] .profile-navigation-surface[data-profile-workspace-nav] a {
+  background: transparent !important;
+  color: var(--workspace-nav-text) !important;
+  box-shadow: none !important;
+}
+
+html[data-xperience-workspace] .profile-navigation-surface[data-profile-workspace-nav] a:hover {
+  background: var(--workspace-nav-hover) !important;
+  color: var(--workspace-nav-active-text) !important;
+}
+
+html[data-xperience-workspace] .profile-navigation-surface[data-profile-workspace-nav] a[aria-current='page'] {
+  background: var(--workspace-nav-active-bg) !important;
+  color: var(--workspace-nav-active-text) !important;
+}
+
+html[data-theme='light'][data-xperience-workspace] .profile-navigation-surface[data-profile-workspace-nav] {
+  --workspace-nav-bg: #fff;
+  --workspace-nav-border: #dce4ec;
+  --workspace-nav-text: #5d6873;
+  --workspace-nav-active-bg: #edf0f3;
+  --workspace-nav-active-text: #1a232c;
+  --workspace-nav-hover: #f5f7f8;
+}
+
+/* These hero areas are dark even when the workspace theme is light. */
+html[data-xperience-workspace] :is(.profile-app-chrome-dark, .trader-profile__opening, .xp-partners--workspace > .cosmic-workspace__nav) {
+  --color-accent: #9bbdff;
+  --color-accent-dim: #719beb;
+  --color-accent-soft: rgb(101 151 255 / .14);
+  --color-secondary: #1d2c47;
+  --color-secondary-foreground: #bcd4ff;
+  --color-control-border: #3a527b;
+  --color-control-hover: #263958;
+  --color-ring: #8bb3ff;
+}
+
+/* Alternate dock layouts share the same selected treatment. */
+html[data-xperience-workspace] :is([data-dock-item='true'], [data-mobile-dock-id])[aria-current='page'] {
+  border-radius: 16px;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+html[data-xperience-workspace] :is([data-dock-item='true'], [data-mobile-dock-id])[aria-current='page'] > svg {
+  color: inherit;
+}
+
+html[data-xperience-workspace] .referral-button {
+  border-radius: var(--radius-control);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-xperience-workspace] :is(.xp-control, .xp-segmented button, .xp-tabs button, .xp-rounded-group button, .profile-navigation-surface a) {
+    transition: none;
+  }
+}
